@@ -11,7 +11,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 RAW_DIR = BASE_DIR / "datasets" / "raw"
-OUTPUT_DIR = BASE_DIR / "datasets" / "explorer"
+OUTPUT_DIR = BASE_DIR / "public" / "datasets"
 
 PREVIEW_LIMIT = 1000
 
