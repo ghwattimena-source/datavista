@@ -1,0 +1,9 @@
+
+scripts/
+datasets/raw/
+__pycache__/
+.venv/
+venv/
+*.pyc
+*.log
+*.csv
