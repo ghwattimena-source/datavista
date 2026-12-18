@@ -4,5 +4,11 @@
     "framework": null,
     "buildCommand": "",
     "installCommand": "",
-    "outputDirectory": "."
+    "outputDirectory": ".",
+    "rewrites": [
+        {
+            "source": "/",
+            "destination": "/index.html"
+        }
+    ]
 }
