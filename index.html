@@ -1,0 +1,934 @@
+
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DataVista — Explore Through Data</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/explorer.css">
+
+    <!-- CHART JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+    <!-- LUCIDE ICONS -->
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ===================================
+         FLOATING NAVIGATION
+    ==================================== -->
+
+    <header class="floating-header">
+
+        <a href="#videogames" class="brand">
+
+            <div class="brand-icon">
+                <i data-lucide="chart-no-axes-combined"></i>
+            </div>
+
+            <div class="brand-text">
+                <h1>datavista<span>.</span></h1>
+                <p>Explore through data</p>
+            </div>
+
+        </a>
+
+        <nav class="floating-nav"
+             aria-label="Navigasi utama">
+
+            <button class="nav-item active"
+                    data-page="videogames"
+                    title="Video Games">
+
+                <i data-lucide="gamepad-2"></i>
+                <span>Video Games</span>
+
+            </button>
+
+            <button class="nav-item"
+                    data-page="movies"
+                    title="Movies">
+
+                <i data-lucide="clapperboard"></i>
+                <span>Movies</span>
+
+            </button>
+
+            <button class="nav-item"
+                    data-page="spotify"
+                    title="Spotify">
+
+                <i data-lucide="music-2"></i>
+                <span>Spotify</span>
+
+            </button>
+
+            <div class="nav-separator"></div>
+
+            <button class="nav-item"
+                    data-page="explorer"
+                    title="Data Explorer">
+
+                <i data-lucide="table-2"></i>
+                <span>Explorer</span>
+
+            </button>
+
+            <button class="nav-item icon-only"
+                    data-page="sources"
+                    title="Data Sources"
+                    aria-label="Data Sources">
+
+                <i data-lucide="database"></i>
+
+            </button>
+
+            <button class="nav-item icon-only"
+                    data-page="about"
+                    title="About Project"
+                    aria-label="About Project">
+
+                <i data-lucide="info"></i>
+
+            </button>
+
+        </nav>
+
+        <button class="theme-button"
+                id="themeToggle"
+                aria-label="Ubah tema">
+
+            <i data-lucide="moon"></i>
+
+        </button>
+
+    </header>
+
+
+    <!-- ===================================
+         MAIN CONTENT
+    ==================================== -->
+
+    <main class="main-content">
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboardPage">
+
+            <div class="page-intro">
+
+                <div class="intro-content">
+
+                    <div class="eyebrow" id="pageEyebrow"></div>
+
+                    <h2 id="pageTitle"></h2>
+
+                    <p id="pageDescription"></p>
+
+                    <div class="intro-meta">
+
+                        <span>
+                            <i data-lucide="database"></i>
+                            Local Dataset
+                        </span>
+
+                        <span class="meta-divider"></span>
+
+                        <span>
+                            <i data-lucide="chart-no-axes-combined"></i>
+                            3 Visualizations
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="intro-decoration"
+                     id="introDecoration"></div>
+
+            </div>
+
+            <!-- LOADING -->
+
+            <div id="loadingState" class="loading-state">
+
+                <div class="spinner"></div>
+
+                <p>Memuat dataset...</p>
+
+            </div>
+
+            <!-- ERROR -->
+
+            <div id="errorState"
+                 class="error-state"
+                 hidden>
+
+                <i data-lucide="alert-circle"></i>
+
+                <h3>Dataset tidak dapat dimuat</h3>
+
+                <p id="errorMessage"></p>
+
+                <button id="retryButton"
+                        class="primary-button">
+
+                    <i data-lucide="refresh-cw"></i>
+                    Coba Lagi
+
+                </button>
+
+            </div>
+
+            <!-- DASHBOARD CONTENT -->
+
+            <div id="dashboardContent" hidden>
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h3>Overview</h3>
+
+                        <p>Ringkasan dataset terpilih.</p>
+
+                    </div>
+
+                    <span class="section-number">01</span>
+
+                </div>
+
+                <div class="summary-grid"
+                     id="summaryGrid"></div>
+
+                <div class="chart-toolbar">
+
+                    <div>
+
+                        <h3>Data exploration</h3>
+
+                        <p>Explore patterns and distributions.</p>
+
+                    </div>
+
+                    <div class="chart-filters">
+
+                        <button class="filter-button active"
+                                data-filter="all">
+
+                            All Charts
+
+                        </button>
+
+                        <button class="filter-button"
+                                data-filter="bar">
+
+                            <i data-lucide="chart-column"></i>
+                            Bar
+
+                        </button>
+
+                        <button class="filter-button"
+                                data-filter="line">
+
+                            <i data-lucide="chart-line"></i>
+                            Line
+
+                        </button>
+
+                        <button class="filter-button"
+                                data-filter="pie">
+
+                            <i data-lucide="chart-pie"></i>
+                            Pie
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="charts-grid"
+                     id="chartsGrid"></div>
+
+                <!-- DATA SOURCE -->
+
+                <div class="source-panel">
+
+                    <div class="source-icon">
+                        <i data-lucide="database"></i>
+                    </div>
+
+                    <div class="source-content">
+
+                        <span class="small-label">
+                            DATA REFERENCE
+                        </span>
+
+                        <h4 id="sourceName"></h4>
+
+                        <p>
+                            Data diolah menggunakan Python
+                            dan Pandas dari dataset asli.
+                        </p>
+
+                    </div>
+
+                    <div class="source-actions">
+
+                        <button class="outline-button"
+                                id="openExplorer">
+
+                            <i data-lucide="table-2"></i>
+                            View Dataset
+
+                        </button>
+
+                        <a id="sourceLink"
+                           class="outline-button"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Original Source
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================
+             DATA EXPLORER
+        ==================================== -->
+
+        <section id="explorerPage"
+                 class="secondary-page"
+                 hidden>
+
+            <div class="page-intro">
+
+                <div class="intro-content">
+
+                    <div class="eyebrow">
+                        04 / DATA EXPLORER
+                    </div>
+
+                    <h2>Behind every chart.</h2>
+
+                    <p>
+                        Jelajahi isi dataset asli yang digunakan
+                        dalam setiap visualisasi DataVista.
+                    </p>
+
+                </div>
+
+                <div class="intro-decoration">
+                    <i data-lucide="table-2"></i>
+                </div>
+
+            </div>
+
+            <!-- DATASET SELECTOR -->
+
+            <div class="dataset-selector">
+
+                <button class="dataset-tab active"
+                        data-dataset="videogames">
+
+                    <i data-lucide="gamepad-2"></i>
+
+                    <div>
+                        <strong>Video Games</strong>
+                        <small>Gaming industry</small>
+                    </div>
+
+                </button>
+
+                <button class="dataset-tab"
+                        data-dataset="movies">
+
+                    <i data-lucide="clapperboard"></i>
+
+                    <div>
+                        <strong>Movies</strong>
+                        <small>Cinema industry</small>
+                    </div>
+
+                </button>
+
+                <button class="dataset-tab"
+                        data-dataset="spotify">
+
+                    <i data-lucide="music-2"></i>
+
+                    <div>
+                        <strong>Spotify</strong>
+                        <small>Music industry</small>
+                    </div>
+
+                </button>
+
+            </div>
+
+            <!-- EXPLORER LOADING -->
+
+            <div id="explorerLoading"
+                 class="loading-state"
+                 hidden>
+
+                <div class="spinner"></div>
+
+                <h3>Loading dataset preview...</h3>
+
+                <p id="explorerProgress">
+                    Memuat file CSV.
+                </p>
+
+            </div>
+
+            <!-- EXPLORER ERROR -->
+
+            <div id="explorerError"
+                 class="error-state"
+                 hidden>
+
+                <i data-lucide="alert-circle"></i>
+
+                <h3>Dataset gagal dimuat</h3>
+
+                <p id="explorerErrorMessage"></p>
+
+                <button id="explorerRetry"
+                        class="primary-button">
+
+                    <i data-lucide="refresh-cw"></i>
+                    Coba Lagi
+
+                </button>
+
+            </div>
+
+            <!-- EXPLORER CONTENT -->
+
+            <div id="explorerContent" hidden>
+
+                <div class="explorer-overview">
+
+                    <div class="dataset-information">
+
+                        <div class="dataset-file-icon">
+                            <i data-lucide="file-spreadsheet"></i>
+                        </div>
+
+                        <div>
+
+                            <span class="small-label">
+                                ACTIVE DATASET
+                            </span>
+
+                            <h3 id="explorerDatasetName"></h3>
+
+                            <p id="explorerFilename"></p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="explorer-file-select">
+
+                        <label for="csvFileSelect">
+                            Dataset File
+                        </label>
+
+                        <select id="csvFileSelect"></select>
+
+                    </div>
+
+                </div>
+
+                <!-- STATISTICS -->
+
+                <div class="explorer-stats">
+
+                    <article class="explorer-stat">
+
+                        <div>
+                            <span>Total Records</span>
+                            <h3 id="totalRows">0</h3>
+                        </div>
+
+                        <i data-lucide="rows-3"></i>
+
+                    </article>
+
+                    <article class="explorer-stat">
+
+                        <div>
+                            <span>Total Columns</span>
+                            <h3 id="totalColumns">0</h3>
+                        </div>
+
+                        <i data-lucide="columns-3"></i>
+
+                    </article>
+
+                    <article class="explorer-stat">
+
+                        <div>
+                            <span>File Size</span>
+                            <h3 id="fileSize">0 MB</h3>
+                        </div>
+
+                        <i data-lucide="hard-drive"></i>
+
+                    </article>
+
+                    <article class="explorer-stat">
+
+                        <div>
+                            <span>File Format</span>
+                            <h3>CSV</h3>
+                        </div>
+
+                        <i data-lucide="file-text"></i>
+
+                    </article>
+
+                </div>
+
+                <!-- DATA TABLE -->
+
+                <div class="explorer-table-card"
+                     id="explorerTableCard">
+
+                    <div class="explorer-table-heading">
+
+                        <div>
+
+                            <h3>Dataset preview</h3>
+
+                            <p>
+                                Klik judul kolom untuk mengurutkan data.
+                            </p>
+
+                        </div>
+
+                        <button class="icon-button"
+                                id="fullscreenTable"
+                                title="Fullscreen"
+                                aria-label="Fullscreen tabel">
+
+                            <i data-lucide="maximize"></i>
+
+                        </button>
+
+                    </div>
+
+                    <!-- TABLE TOOLBAR -->
+
+                    <div class="explorer-toolbar">
+
+                        <div class="search-box">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                   id="datasetSearch"
+                                   placeholder="Search dataset..."
+                                   aria-label="Cari dataset">
+
+                        </div>
+
+                        <div class="table-actions">
+
+                            <div class="column-dropdown">
+
+                                <button class="outline-button"
+                                        id="columnToggle">
+
+                                    <i data-lucide="columns-3"></i>
+                                    Columns
+
+                                    <i data-lucide="chevron-down"></i>
+
+                                </button>
+
+                                <div class="column-menu"
+                                     id="columnMenu"
+                                     hidden>
+
+                                    <div class="column-menu-header">
+
+                                        <strong>Visible Columns</strong>
+
+                                        <button id="selectAllColumns">
+                                            Select All
+                                        </button>
+
+                                    </div>
+
+                                    <div id="columnOptions"></div>
+
+                                </div>
+
+                            </div>
+
+                            <button class="outline-button"
+                                    id="downloadCSV">
+
+                                <i data-lucide="download"></i>
+                                CSV
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TABLE -->
+
+                    <div class="table-scroll">
+
+                        <table class="dataset-table">
+
+                            <thead id="datasetTableHead"></thead>
+
+                            <tbody id="datasetTableBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- PAGINATION -->
+
+                    <div class="table-pagination">
+
+                        <div class="pagination-info">
+
+                            <span id="paginationInfo"></span>
+
+                            <div class="rows-control">
+
+                                <label for="rowsPerPage">
+                                    Rows:
+                                </label>
+
+                                <select id="rowsPerPage">
+
+                                    <option value="10">10</option>
+                                    <option value="25" selected>25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="pagination-buttons">
+
+                            <button class="icon-button"
+                                    id="firstPage"
+                                    title="Halaman pertama"
+                                    aria-label="Halaman pertama">
+
+                                <i data-lucide="chevrons-left"></i>
+
+                            </button>
+
+                            <button class="icon-button"
+                                    id="prevPage"
+                                    title="Sebelumnya"
+                                    aria-label="Halaman sebelumnya">
+
+                                <i data-lucide="chevron-left"></i>
+
+                            </button>
+
+                            <span id="pageIndicator">1 / 1</span>
+
+                            <button class="icon-button"
+                                    id="nextPage"
+                                    title="Selanjutnya"
+                                    aria-label="Halaman selanjutnya">
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </button>
+
+                            <button class="icon-button"
+                                    id="lastPage"
+                                    title="Halaman terakhir"
+                                    aria-label="Halaman terakhir">
+
+                                <i data-lucide="chevrons-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- EXPLORER SOURCE -->
+
+                <div class="source-panel">
+
+                    <div class="source-icon">
+                        <i data-lucide="database"></i>
+                    </div>
+
+                    <div class="source-content">
+
+                        <span class="small-label">
+                            ORIGINAL DATASET
+                        </span>
+
+                        <h4 id="explorerSourceName"></h4>
+
+                        <p>
+                            Tabel menampilkan data CSV asli,
+                            sebelum proses agregasi visualisasi.
+                        </p>
+
+                    </div>
+
+                    <a id="explorerSourceLink"
+                       class="outline-button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Original Source
+
+                        <i data-lucide="arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================
+             DATA SOURCES
+        ==================================== -->
+
+        <section id="sourcesPage"
+                 class="secondary-page"
+                 hidden>
+
+            <div class="eyebrow">
+                05 / DATA REFERENCES
+            </div>
+
+            <h2>Behind the numbers.</h2>
+
+            <p class="secondary-description">
+
+                Informasi mengenai sumber dataset yang
+                digunakan dalam visualisasi DataVista.
+
+            </p>
+
+            <div class="sources-grid"
+                 id="sourcesGrid"></div>
+
+        </section>
+
+
+        <!-- ===================================
+             ABOUT PROJECT
+        ==================================== -->
+
+        <section id="aboutPage"
+                 class="secondary-page"
+                 hidden>
+
+            <div class="eyebrow">
+                06 / ABOUT PROJECT
+            </div>
+
+            <h2>Making data meaningful.</h2>
+
+            <p class="secondary-description">
+
+                DataVista merupakan website visualisasi
+                data interaktif yang menyajikan informasi
+                melalui grafik dan eksplorasi dataset.
+
+            </p>
+
+            <div class="about-grid">
+
+                <article class="about-card">
+
+                    <i data-lucide="database"></i>
+
+                    <h3>3 Datasets</h3>
+
+                    <p>
+                        Industri video game, film dan
+                        perfilman, serta musik Spotify.
+                    </p>
+
+                </article>
+
+                <article class="about-card">
+
+                    <i data-lucide="chart-no-axes-combined"></i>
+
+                    <h3>9 Visualizations</h3>
+
+                    <p>
+                        Bar Chart, Line Chart, dan Pie Chart
+                        pada setiap topik.
+                    </p>
+
+                </article>
+
+                <article class="about-card">
+
+                    <i data-lucide="table-2"></i>
+
+                    <h3>Data Explorer</h3>
+
+                    <p>
+                        Eksplorasi dataset asli melalui tabel,
+                        pencarian, sorting, dan pagination.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="methodology">
+
+                <h3>Data Processing Methodology</h3>
+
+                <div class="method-step">
+
+                    <span>01</span>
+
+                    <div>
+                        <h4>Data Collection</h4>
+                        <p>Pengumpulan dataset CSV dari Kaggle.</p>
+                    </div>
+
+                </div>
+
+                <div class="method-step">
+
+                    <span>02</span>
+
+                    <div>
+                        <h4>Data Preprocessing</h4>
+                        <p>Pembersihan dan agregasi menggunakan Python dan Pandas.</p>
+                    </div>
+
+                </div>
+
+                <div class="method-step">
+
+                    <span>03</span>
+
+                    <div>
+                        <h4>Data Transformation</h4>
+                        <p>Konversi hasil pengolahan ke format JSON.</p>
+                    </div>
+
+                </div>
+
+                <div class="method-step">
+
+                    <span>04</span>
+
+                    <div>
+                        <h4>Data Visualization</h4>
+                        <p>Penyajian grafik interaktif menggunakan Chart.js.</p>
+                    </div>
+
+                </div>
+
+                <div class="method-step">
+
+                    <span>05</span>
+
+                    <div>
+                        <h4>Data Exploration</h4>
+                        <p>Pembacaan dataset CSV menggunakan Papa Parse.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="main-footer">
+
+            <div class="footer-brand">
+                datavista<span>.</span>
+            </div>
+
+            <p>Web Visualization Project &copy; 2026</p>
+
+            <p>Designed for data exploration.</p>
+
+        </footer>
+
+    </main>
+
+    <div id="toast"
+         class="toast"
+         role="status"></div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/app.js"></script>
+
+    <script src="js/explorer.js"></script>
+
+</body>
+
+</html>
